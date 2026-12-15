@@ -9,16 +9,75 @@
 </head>
 <body>
 
-    <header>
-        <h1>FundWatch</h1>
-        <p>A Transparent Community Resource and Finance Governance Portal</p>
-    </header>
+<header>
+    <h1>FundWatch</h1>
+    <p>A Transparent Community Resource and Finance Governance Portal</p>
+</header>
 
-    <main>
-        <h2>Welcome to FundWatch</h2>
-        <p id="status">Connecting to backend...</p>
-    </main>
+<main>
+    <h2>Financial Overview</h2>
 
-    <script src="script.js"></script>
+    <div class="dashboard">
+        <div class="stat-card">
+            <p>Total Funds Received</p>
+            <h2 id="totalFunds">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Fund Records</p>
+            <h2 id="fundCount">0</h2>
+        </div>
+    </div>
+
+    <h2>Record New Fund</h2>
+
+    <form id="fundForm">
+        <input id="project" placeholder="Project Name" required>
+
+        <select id="source" required>
+            <option value="">Select Funding Source</option>
+            <option>MLA Fund</option>
+            <option>Government Scheme</option>
+            <option>NGO</option>
+            <option>Organization</option>
+            <option>Citizen</option>
+        </select>
+
+        <input id="sender" placeholder="Sender / Organization Name" required>
+
+        <input id="amount" type="number"
+               placeholder="Amount in ₹" min="1"
+               step="1" required>
+
+        <input id="transactionId"
+               placeholder="Transaction Reference ID" required>
+
+        <input id="purpose" placeholder="Purpose of Fund" required>
+
+        <button type="submit">Save Fund</button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <h2>Fund Records</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Source</th>
+                    <th>Sender</th>
+                    <th>Amount</th>
+                    <th>Transaction ID</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody id="fundTable"></tbody>
+        </table>
+    </div>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
